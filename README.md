@@ -1,7 +1,7 @@
 # ev-battery-tamper-twin: open-loop twins for tampered battery telemetry
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Tests: 224 Passed](https://img.shields.io/badge/tests-224%20passed-brightgreen.svg)]()
+[![Tests: 226 Passed](https://img.shields.io/badge/tests-226%20passed-brightgreen.svg)]()
 [![Corpus: 46.83 GB Parquet](https://img.shields.io/badge/corpus-46.83%20GB%20Parquet-orange.svg)]()
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25135709.svg)](https://doi.org/10.5281/zenodo.25135709)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -162,7 +162,7 @@ ev-battery-tamper-twin/
 │   ├── 38_xjtu_twin_variants.ipynb          # More twin variants for the XJTU knee
 │   ├── 39_detection_on_more_laboratories.ipynb  # Detection on RWTH, SDU, SNL LFP, UL-Purdue (attacked in-memory copies)
 │   └── 40_stealth_cusum_and_drive_cell.ipynb  # Stealth drift tuned to the CUSUM threshold; CALCE drive-cycle cell
-├── tests/                                   # Step 10: Automated Verification (224 tests in CI)
+├── tests/                                   # Step 10: Automated Verification (226 tests in CI)
 │   ├── test_loader.py                       # Schema, SI units, and streaming validation
 │   ├── test_batteryarchive.py               # Battery Archive adapters and registry verification
 │   ├── test_attacks.py                      # Attack generators & Tier T quarantine assertions
@@ -263,7 +263,7 @@ print(df.columns.tolist())
 # ['time_s', 'voltage_V', 'current_A', 'temperature_C', 'capacity_Ah', 'cycle_index']
 ```
 
-#### 2. Running Tests and Code Checks (224 tests in CI; about 109 more are skipped without the 46.83 GB corpus)
+#### 2. Running Tests and Code Checks (226 tests in CI; about 109 more are skipped without the 46.83 GB corpus)
 ```bash
 PYTHONPATH=src pytest tests/ -v
 ruff check src tests tools paper                                   # settings in ruff.toml

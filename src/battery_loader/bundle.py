@@ -39,13 +39,15 @@ V_GRID = {
     "LFP": np.linspace(2.0, 3.65, 64),
     "NMC": np.linspace(2.5, 4.25, 64),
 }
+#: NCA (UL-Purdue) is a 4.2 V-class chemistry like NMC and shares its grid.
+V_GRID["NCA"] = V_GRID["NMC"]
 #: Cell chemistry per dataset (Stanford/HUST: A123 LFP; XJTU: NCM; Farasis: NMC pouch;
-#: Tier C: SNL_LFP, UL_Purdue LFP; RWTH NMC; SDU chemistry not stated in the source, cycled
+#: Tier C: SNL_LFP LFP; UL_Purdue NCA (Juarez-Robles et al., 18650 and pouch cells); RWTH NMC; SDU chemistry not stated in the source, cycled
 #: 3.0 to 4.2 V, so it takes the 4.2 V-class NMC grid; SDU trains no SoH model and detection
 #: does not read the chemistry).
 DATASET_CHEMISTRY = {
     "Stanford": "LFP", "HUST": "LFP", "XJTU": "NMC", "Farasis": "NMC",
-    "SDU": "NMC", "SNL_LFP": "LFP", "UL_Purdue": "LFP", "RWTH": "NMC",
+    "SDU": "NMC", "SNL_LFP": "LFP", "UL_Purdue": "NCA", "RWTH": "NMC",
     # Tier F attack substrate: CALCE INR18650-20R (NMC); NASA random walk 18650 (LCO, 3.2 to 4.2 V,
     # inside the NMC grid)
     "CALCE_DYNAMIC": "NMC", "NASA_RANDOM": "NMC",
