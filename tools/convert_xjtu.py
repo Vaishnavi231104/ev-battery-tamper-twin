@@ -22,8 +22,9 @@ Usage:
     python tools/convert_xjtu.py --raw <folder> --out . --dry-run --compare <corpus root>
 
 Status: written in December 2026 to replace the one-off conversion whose script was
-not kept. It is tested on synthetic files in tests/test_converters.py; running it on
-the real release and comparing with the Kaggle copy (--compare) is still to be done
+not kept. It is tested on synthetic files in tests/test_converters.py. On 19 December
+2026 it was run on the real release: all 55 cells converted, and the row, cycle and
+complete-cycle counts of every cell match the audits in the tracked bundle manifests
 (see README Section 2).
 """
 from __future__ import annotations
