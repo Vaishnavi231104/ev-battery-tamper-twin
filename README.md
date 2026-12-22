@@ -238,6 +238,8 @@ Other folders of the corpus: CALCE (calce.umd.edu/battery-data: the site asks us
 | `real_bundle_tierc_life` | `0bee70bff52cd2b523702b3db505aad3f06336d46069507b681e627e1593a025` | `aa6485e978ab6e5fb2b2b22647ed9c8fea67b2a3cd4d9e0d95ca03cd8e19a571` | `2071e65c3d07b4c3deb7b1cf5d8296bafbf922654fe8c02bc1c0ba10e3104b40` |
 | `real_bundle_drive` | `f15ec56ddcc65dd34e89b2296a046076286d1b81391e753815900e02ae1cc867` | `d0efe415266019af8401ccccfc641116dc903cd7adb981c0cebf978a39e30b9f` | `9578b2e112de3e72ab7e69d22dbbe1dfdaa37aa739681e84861d61ce4f197bca` |
 
+These bundles were built when `bundle.py` labelled the UL-Purdue cells LFP, so their UL-Purdue Q(V) curves in `curves.npz` (and the `chemistry` entry of each `manifest.json`) use the LFP voltage grid. From v1.3.0 the code labels them NCA and uses the 4.2 V-class grid. No reported result reads these curves: the SoH models are trained and tested only on Stanford, HUST, XJTU and Farasis, and the Tier C results use the twin, the SoC and repeat checks and capacity-based SoH. The checksums above are for the bundles as used in the paper; rebuilding them with v1.3.0 changes the UL-Purdue curves and therefore `curves.npz` and the manifests.
+
 ```bash
 shasum -a 256 outputs/real_bundle*/{streams.parquet,cycles.parquet,curves.npz}
 ```

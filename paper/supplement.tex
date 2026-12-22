@@ -13,7 +13,7 @@
 \externaldocument[M-]{main}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Open-Loop Digital Twin for Tamper-Aware State-of-Health Estimation in Electric Vehicle Battery Management Systems},pdfauthor={Ishaan Rastogi, Vaishnavi Dwivedi, Vibha Nehra}}
+\hypersetup{pdftitle={Supplementary Material for: Open-Loop Digital Twin for Tamper-Aware State-of-Health Estimation in Electric Vehicle Battery Management Systems},pdfauthor={Ishaan Rastogi, Vaishnavi Dwivedi, Vibha Nehra}}
 \usepackage[nocompress]{cite}
 \graphicspath{{figures/}}
 \newcommand{\SoH}{\mathrm{SoH}}
@@ -25,13 +25,11 @@
 
 \begin{document}
 
-\title{Open-Loop Digital Twin for Tamper-Aware State-of-Health Estimation in Electric Vehicle Battery Management Systems}
+\title{Supplementary Material for: Open-Loop Digital Twin for Tamper-Aware State-of-Health Estimation in Electric Vehicle Battery Management Systems}
 \author{Ishaan Rastogi, Vaishnavi Dwivedi, and Vibha Nehra}
 \maketitle
 
-\begin{abstract}
 This supplement holds the results that support the main paper but are not needed to follow it: the registered dataset views, the earlier stored-cycle and known-onset evaluation, diagnosis with a known onset and the rejection of unseen attack families, reconstruction of quarantined gaps and the poisoning test, the detection delay, few-shot transfer of the SoH estimator, the SoH gate, further detail on the genuinely aged control cells, and further analyses: a white-box attacker on single cells and on strings, noisy replays, load-matched history under randomized usage, the anchor twin over full lives and the anchor check before a re-baseline, a twin-validity check, and SoH-aware thresholds with a study of the SDU false alarms. It also holds the drive-cycle, slow-drift, full-life and repair tables of the main evaluation, the simulated-string study and the proof of Proposition 1. Sections of the main paper are referred to as ``main Section~VI-C''.
-\end{abstract}
 
 \section{Dataset Views and Trust Tiers}
 \label{sec:views}
@@ -142,7 +140,7 @@ where $\bar z_{<b}$ and $\bar z_{\ge b}$ are the means of the block medians befo
 \tilde V_{\mathrm{detrend}}[k] &= V[k] - \ell(k), \label{eq:detrend}\\
 \tilde V_{\mathrm{predict}}[k] &= \hat V[k] + o, \label{eq:predict}
 \end{align}
-where $\ell$ is a line in time fitted to $r - o$ after $\hat k_0$. The diagnosis chooses debias for a bias, detrend for a drift and predict for a freeze or replay, whose samples carry no information about the cell. The diagnosis chooses debias for a bias, detrend for a drift and predict for a freeze or replay.
+where $\ell$ is a line in time fitted to $r - o$ after $\hat k_0$. The diagnosis chooses debias for a bias, detrend for a drift and predict for a freeze or replay, whose samples carry no information about the cell.
 
 \section{Additional Figures and Tables of the Main Results}
 \label{sec:figs}
@@ -584,7 +582,7 @@ Gradient boosting was trained on the source training cells plus $k$ training cel
 \textit{White-box attacker on a string.} On the simulated six-cell HUST strings of Section~\ref{sec:string}, the same attacker falsifies the shared current sensor and rewrites every cell's voltage through that cell's own twin (Table~\ref{tab:wbstring}). The per-cell twins stayed at their clean level and the SoC check caught 0 to 96\% as on single cells, but the string sum against an independent pack-voltage sensor flagged every attacked cycle at every gain from 1 to 25\%, because the rewritten cell voltages no longer add up to the measured pack voltage. If the attacker can also rewrite the pack-voltage frame, the string sum stays at its clean level and only the SoC check remains. An independent, ideally authenticated, pack-voltage measurement therefore defeats this attacker, and the attack surface reduces to that one sensor.
 
 \begin{table}[!t]
-\caption{White-box attacker on simulated six-cell HUST strings (current gain from the first sample, every cell voltage rewritten through its own twin): share of attacked string cycles flagged at the 1\% validation thresholds of main Table~XII, with an independent pack-voltage sensor and with the pack frame rewritten as well.}
+\caption{White-box attacker on simulated six-cell HUST strings (current gain from the first sample, every cell voltage rewritten through its own twin): share of attacked string cycles flagged at the 1\% validation thresholds of Table~\ref{tab:string}, with an independent pack-voltage sensor and with the pack frame rewritten as well.}
 \label{tab:wbstring}
 \centering\footnotesize
 \begin{adjustbox}{max width=\columnwidth}

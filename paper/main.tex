@@ -34,15 +34,15 @@
 \title{Open-Loop Digital Twin for Tamper-Aware State-of-Health Estimation in Electric Vehicle Battery Management Systems}
 
 \author{Ishaan~Rastogi, Vaishnavi~Dwivedi, and~Vibha~Nehra%
-\thanks{This work received no external funding. This paper has not been presented at a conference. (Corresponding authors: Ishaan Rastogi and Vaishnavi Dwivedi.)}%
-\thanks{The authors are with the Department of Computer Science and Engineering, Amity School of Engineering and Technology, Amity University Uttar Pradesh, Sector 125, Noida 201313, India (e-mail: ishaan.rastogi1@s.amity.edu; vaishnavi.dwivedi@s.amity.edu). ORCID: I. Rastogi 0009-0009-6528-6680; V. Dwivedi 0009-0000-5281-0732; V. Nehra 0000-0002-3409-3087.}}
+\thanks{This work received no external funding. This paper has not been presented at a conference. (Corresponding author: Vibha Nehra.)}%
+\thanks{The authors are with the Department of Computer Science and Engineering, Amity School of Engineering and Technology, Amity University Uttar Pradesh, Sector 125, Noida 201313, India (e-mail: ishaan.rastogi1@s.amity.edu; vaishnavi.dwivedi@s.amity.edu; vnehra@amity.edu). ORCID: I. Rastogi 0009-0009-6528-6680; V. Dwivedi 0009-0000-5281-0732; V. Nehra 0000-0002-3409-3087.}}
 
 \maketitle
 \thispagestyle{empty}
 \pagestyle{empty}
 
 \begin{abstract}
-Battery management systems estimate state of health (SoH) from voltage and current telemetry that is rarely authenticated. On real aged cells, this paper compares an extended Kalman filter (EKF) with an open-loop equivalent-circuit twin that uses the identical model, and shows that the filter gain decides which channel a closed-loop observer trusts and therefore which attacks it absorbs. Over 36 noise settings on HUST cells, the setting with the best state-of-charge accuracy detects current attacks (area under the ROC curve, AUC, 0.95) but misses voltage biases (0.59), the default high-gain setting absorbs current attacks (0.58), and no setting matches the open-loop twin on both (0.99 and 0.98). The twin, an open-loop charge-consistency check and a replay check are fused under one 1\% false-alarm budget and evaluated without a known onset. The fused detector reached a mean AUC of 0.96 to 1.00 on 13 held-out HUST cells and 0.95 to 1.00 on 7 held-out drive-cycle cells, but was at chance under randomized usage. On 60 aged, never-attacked cells, false alarms were 0 to 3.3\% on three laboratories but 15\% on a fourth laboratory dataset (SDU). SoH was estimated with an RMSE of 1.60 percentage points on 43 held-out cells.
+Battery management systems estimate state of health (SoH) from rarely authenticated voltage and current telemetry. On real aged cells, we compare an extended Kalman filter (EKF) with an open-loop equivalent-circuit twin of the identical model, and show the filter gain decides which channel a closed-loop observer trusts and therefore which attacks it absorbs. Over 36 noise settings on HUST cells, the setting with the best state-of-charge accuracy detects current attacks (area under the ROC curve, AUC, 0.95) but misses voltage biases (0.59), the default high-gain setting absorbs current attacks (0.58), and no setting matches the open-loop twin on both (0.99 and 0.98). The twin, an open-loop charge-consistency check and a replay check are fused under one 1\% false-alarm budget and evaluated onset-free. The fused detector reached a mean AUC of 0.96 to 1.00 on 13 held-out HUST cells and 0.95 to 1.00 on 7 held-out drive-cycle cells, but was weak under randomized usage and on a sharp end-of-discharge knee, and all attacks were injected in software. On 60 aged, never-attacked cells, false alarms were 0 to 3.3\% on three laboratories but 15\% on a fourth laboratory dataset (SDU). The SoH RMSE was 1.60 percentage points on 43 held-out cells.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -50,7 +50,7 @@ Battery management systems, electric vehicles, false data injection, open-loop d
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{T}{he} battery management system (BMS) of an electric vehicle infers state of health (SoH) and takes protective decisions from cell voltage, pack current and temperature. As the BMS becomes connected to cloud services, digital twins and the battery passport~\cite{rahmani}, these measurements become an attack surface: the sensing chain, in-vehicle buses such as the Controller Area Network (CAN) and cloud links can all be used to falsify data~\cite{murlidharan,naseri}. A faulty current sensor degrades state estimation and a faulty voltage sensor can defeat the safety limits~\cite{rahmani}, and an attacker who alters these readings can change the reported SoC and SoH and disrupt the BMS's fault response~\cite{murlidharan}.
+\IEEEPARstart{T}{he} battery management system (BMS) of an electric vehicle infers state of health (SoH) and takes protective decisions from cell voltage, pack current and temperature. As the BMS becomes connected to cloud services, digital twins and the battery passport~\cite{rahmani}, these measurements become an attack surface: the sensing chain, in-vehicle buses such as the Controller Area Network (CAN) and cloud links can all be used to falsify data~\cite{murlidharan,naseri}. A faulty current sensor degrades state estimation and a faulty voltage sensor can defeat the safety limits~\cite{rahmani}, and an attacker who alters these readings can change the reported state of charge (SoC) and SoH and disrupt the BMS's fault response~\cite{murlidharan}.
 
 Model-based observers such as the extended Kalman filter (EKF) run in most BMSs~\cite{plett2004} and correct their state with every voltage sample. That a closed-loop observer can follow a corrupted measurement has been noted in simulation~\cite{ghosh2025koopman}. What has not been measured is how much this matters on real aged cells when the observer and an uncorrected reference share the identical model, and how it depends on the observer's tuning. This paper makes four contributions.
 \begin{enumerate}
@@ -124,8 +124,8 @@ The framework (Fig.~\ref{fig:framework}) produces, for each cell and cycle, an S
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.72\textwidth]{framework.pdf}
-\caption{Proposed framework. The data-driven judge (M2) estimates SoH from partial voltage-aligned curves, while the per-cell open-loop twin (M1), independent of the measured voltage, supplies the residual used for detection (M3) with the SoC and repeat checks, the SoH gate withholds estimates on an alarm, diagnosis (M5) names the family with a rule view, and repair (M6). Attacks are injected only into evaluation copies of cells whose trust tier permits it.}
+\includegraphics[width=0.71\textwidth]{framework.pdf}
+\caption{Proposed framework. The data-driven judge (M2) estimates SoH from partial voltage-aligned curves, while the per-cell open-loop twin (M1), independent of the measured voltage, supplies the residual used for detection (M3) with the SoC and repeat checks, the SoH gate withholds estimates on an alarm, diagnosis (M5) names the family with a rule view, and repair (M6) fixes the voltage. M4 is in the supplement. Attacks are injected only into evaluation copies of cells whose trust tier permits it.}
 \label{fig:framework}
 \end{figure*}
 
