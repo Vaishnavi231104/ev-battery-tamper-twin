@@ -21,9 +21,10 @@ Pickles execute code when loaded. Only run this on the file downloaded from the
 DOI above, never on a pickle from anywhere else.
 
 Status: written in December 2026 to replace the one-off conversion whose script was
-not kept. It is tested on synthetic pickles in tests/test_converters.py; running it
-on the real release and comparing with the Kaggle copy (--compare) is still to be
-done (see README Section 2).
+not kept. It is tested on synthetic pickles in tests/test_converters.py. On 23 December
+2026 it was run on the real release: all 77 cells converted, and the row, cycle and
+complete-cycle counts of every cell match the audits in the tracked bundle manifests
+(see README Section 2).
 """
 from __future__ import annotations
 
